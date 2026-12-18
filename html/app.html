@@ -1,0 +1,1208 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Olympic Dash</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      background: #0f172a;
+      color: #f8fafc;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      padding: 16px;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 12px;
+    }
+
+    h1 {
+      font-size: 1.8rem;
+      letter-spacing: 0.04em;
+      color: #fbbf24;
+    }
+
+    .subtitle {
+      font-size: 0.9rem;
+      color: #cbd5e1;
+      margin-top: 2px;
+    }
+
+    .game-shell {
+      position: relative;
+      width: 100%;
+      max-width: 900px;
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+      border: 2px solid #334155;
+      background: #1e293b;
+    }
+
+    canvas {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .hud {
+      position: absolute;
+      top: 12px;
+      left: 14px;
+      right: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      pointer-events: none;
+      gap: 10px;
+      flex-wrap: wrap;
+      z-index: 2;
+    }
+
+    .hud-group {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .pill {
+      background: rgba(15, 23, 42, 0.82);
+      backdrop-filter: blur(6px);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .pill.accent {
+      border-color: rgba(251, 191, 36, 0.45);
+      color: #fde68a;
+    }
+
+    .overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.88);
+      backdrop-filter: blur(4px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      text-align: center;
+      padding: 50px 20px 18px;
+      gap: 11px;
+      overflow-y: auto;
+      z-index: 3;
+    }
+
+    .overlay.hidden {
+      display: none;
+    }
+
+    /* Title Splash Screen */
+    .title-overlay {
+      justify-content: center;
+      padding-top: 28px;
+      gap: 14px;
+      background: radial-gradient(circle at top, rgba(30, 58, 138, 0.72), rgba(15, 23, 42, 0.95) 70%);
+    }
+
+    .title-badge {
+      display: inline-block;
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #fde68a;
+      background: rgba(251, 191, 36, 0.14);
+      border: 1px solid rgba(251, 191, 36, 0.4);
+    }
+
+    .title-hero {
+      font-size: clamp(2.1rem, 5vw, 3.1rem);
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      color: #fbbf24;
+      text-shadow: 0 6px 24px rgba(0, 0, 0, 0.45);
+    }
+
+    .title-tagline {
+      max-width: 460px;
+      font-size: 0.98rem;
+      color: #e2e8f0;
+      line-height: 1.5;
+    }
+
+    .overlay h2 {
+      font-size: 1.55rem;
+      color: #fbbf24;
+    }
+
+    .instructions-box {
+      width: 100%;
+      max-width: 720px;
+      background: rgba(15, 23, 42, 0.78);
+      border: 1px solid rgba(251, 191, 36, 0.3);
+      border-radius: 12px;
+      padding: 10px 14px;
+      text-align: left;
+    }
+
+    .instructions-list {
+      list-style: none;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 6px 14px;
+      font-size: 0.82rem;
+      color: #e2e8f0;
+      line-height: 1.35;
+    }
+
+    @media (max-width: 640px) {
+      .instructions-list {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .instructions-list strong {
+      color: #fde68a;
+    }
+
+    .setup-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      width: 100%;
+      max-width: 720px;
+      text-align: left;
+    }
+
+    @media (max-width: 680px) {
+      .setup-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .setup-card {
+      background: rgba(30, 41, 59, 0.88);
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      border-radius: 12px;
+      padding: 10px 12px;
+    }
+
+    .setup-label {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #94a3b8;
+      font-weight: 700;
+      margin-bottom: 7px;
+    }
+
+    .country-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+    }
+
+    .country-btn {
+      background: #0f172a;
+      color: #e2e8f0;
+      border: 1px solid #475569;
+      padding: 6px 5px;
+      border-radius: 8px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      transition: all 0.12s ease;
+    }
+
+    .country-btn:hover {
+      border-color: #fbbf24;
+      background: #1e293b;
+      transform: none;
+    }
+
+    .country-btn.selected {
+      background: rgba(245, 158, 11, 0.18);
+      border-color: #fbbf24;
+      color: #fde68a;
+      box-shadow: 0 0 0 1px #fbbf24;
+    }
+
+    .swatch-pair {
+      display: flex;
+      width: 24px;
+      height: 11px;
+      border-radius: 3px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+    }
+
+    .swatch-pair span {
+      flex: 1;
+      height: 100%;
+    }
+
+    .mode-list {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .mode-btn {
+      background: #0f172a;
+      color: #e2e8f0;
+      border: 1px solid #475569;
+      padding: 6px 9px;
+      border-radius: 8px;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.12s ease;
+    }
+
+    .mode-btn:hover {
+      border-color: #fbbf24;
+      background: #1e293b;
+      transform: none;
+    }
+
+    .mode-btn.selected {
+      background: rgba(245, 158, 11, 0.18);
+      border-color: #fbbf24;
+      box-shadow: 0 0 0 1px #fbbf24;
+    }
+
+    .mode-title {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #f8fafc;
+    }
+
+    .mode-desc {
+      font-size: 0.72rem;
+      color: #cbd5e1;
+      margin-top: 1px;
+    }
+
+    .mode-tag {
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(251, 191, 36, 0.16);
+      color: #fbbf24;
+      white-space: nowrap;
+    }
+
+    .overlay-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      margin-top: 2px;
+    }
+
+    button.primary-btn {
+      background: #f59e0b;
+      color: #0f172a;
+      border: none;
+      padding: 10px 24px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: transform 0.12s ease, background 0.15s ease;
+    }
+
+    button.primary-btn:hover {
+      background: #fbbf24;
+      transform: translateY(-1px);
+    }
+
+    button.secondary-btn {
+      background: #334155;
+      color: #f8fafc;
+      border: 1px solid #64748b;
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+
+    button.secondary-btn:hover {
+      background: #475569;
+    }
+
+    #mobileJumpBtn {
+      background: #f59e0b;
+      color: #0f172a;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+
+    #mobileJumpBtn:hover {
+      background: #fbbf24;
+    }
+
+    .controls-bar {
+      margin-top: 12px;
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      flex-wrap: wrap;
+      justify-content: center;
+      font-size: 0.85rem;
+      color: #cbd5e1;
+    }
+
+    kbd {
+      background: #1e293b;
+      border: 1px solid #475569;
+      padding: 2px 7px;
+      border-radius: 5px;
+      font-size: 0.8rem;
+      color: #f8fafc;
+    }
+  </style>
+</head>
+<body>
+  <header>
+   
+
+  <div class="game-shell">
+    <canvas id="gameCanvas" width="900" height="460"></canvas>
+
+    <div class="hud">
+      <div class="hud-group">
+        <div class="pill" id="rankHud">Place: 1st / 4</div>
+        <div class="pill accent" id="modeHud">Mode: 100m Hurdles</div>
+        <div class="pill" id="staminaHud">Surge: 100%</div>
+      </div>
+      <div class="hud-group">
+        <div class="pill" id="progressHud">Progress: 0%</div>
+        <div class="pill" id="timerHud">Time: 0.0s</div>
+      </div>
+    </div>
+
+    <!-- Title Splash Screen shown before Rules & Setup -->
+    <div class="overlay title-overlay" id="titleOverlay">
+      <span class="title-badge">Track & Field Arcade</span>
+      <div class="title-hero">OLYMPIC DASH</div>
+      <p class="title-tagline">
+       Race for the Gold.
+      </p>
+      <div class="overlay-actions">
+        <button id="openRulesBtn" class="primary-btn" type="button">How to Play & Setup</button>
+        <button id="quickRaceBtn" class="secondary-btn" type="button">Quick Race</button>
+      </div>
+    </div>
+
+    <!-- Rules & Race Setup Screen -->
+    <div class="overlay hidden" id="startOverlay">
+      <h2>RULES & RACE SETUP</h2>
+
+      <div class="instructions-box">
+        <div class="setup-label">How to Play</div>
+        <ul class="instructions-list">
+          <li><strong>Jump (Space / ↑ / Jump):</strong> Clear hurdles and water pits cleanly—clipping a hurdle or landing low in water slows you down.</li>
+          <li><strong>Sprint Surge (→ or D):</strong> Boost speed down straightaways, but watch your Surge stamina meter so you do not run dry.</li>
+          <li><strong>Country & Mode Setup:</strong> Choose your Olympic nation kit and event mode below before clicking <strong>Start Race</strong>.</li>
+          <li><strong>Medley & Steeplechase:</strong> Sprint Medley runs 100m, 200m, and 400m legs back-to-back; Steeplechase adds splash water jumps.</li>
+        </ul>
+      </div>
+
+      <div class="setup-grid">
+        <div class="setup-card">
+          <div class="setup-label">1. Pick Your Country Kit</div>
+          <div class="country-grid" id="countryGrid"></div>
+        </div>
+
+        <div class="setup-card">
+          <div class="setup-label">2. Pick Your Race Mode</div>
+          <div class="mode-list" id="modeList"></div>
+        </div>
+      </div>
+
+      <div class="overlay-actions">
+        <button id="backToTitleBtn" class="secondary-btn" type="button">Back to Title</button>
+        <button id="startBtn" class="primary-btn" type="button">Start Race</button>
+      </div>
+    </div>
+
+    <div class="overlay hidden" id="endOverlay">
+      <h2 id="endTitle">GOLD MEDAL!</h2>
+      <p id="endMessage">You crossed the finish line first!</p>
+      <div class="overlay-actions">
+        <button id="restartBtn" class="primary-btn" type="button">Run Again</button>
+        <button id="changeSetupBtn" class="secondary-btn" type="button">Country & Mode</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="controls-bar">
+    <span><kbd>Space</kbd> or <kbd>↑</kbd> Jump</span>
+    <span><kbd>→</kbd> or <kbd>D</kbd> Sprint Surge</span>
+    <button id="mobileJumpBtn" type="button">Jump</button>
+  </div>
+
+  <script>
+    const canvas = document.getElementById("gameCanvas");
+    const ctx = canvas.getContext("2d");
+
+    const rankHud = document.getElementById("rankHud");
+    const modeHud = document.getElementById("modeHud");
+    const staminaHud = document.getElementById("staminaHud");
+    const progressHud = document.getElementById("progressHud");
+    const timerHud = document.getElementById("timerHud");
+
+    const countryGrid = document.getElementById("countryGrid");
+    const modeList = document.getElementById("modeList");
+
+    const titleOverlay = document.getElementById("titleOverlay");
+    const startOverlay = document.getElementById("startOverlay");
+    const endOverlay = document.getElementById("endOverlay");
+    const endTitle = document.getElementById("endTitle");
+    const endMessage = document.getElementById("endMessage");
+
+    const openRulesBtn = document.getElementById("openRulesBtn");
+    const quickRaceBtn = document.getElementById("quickRaceBtn");
+    const backToTitleBtn = document.getElementById("backToTitleBtn");
+    const startBtn = document.getElementById("startBtn");
+    const restartBtn = document.getElementById("restartBtn");
+    const changeSetupBtn = document.getElementById("changeSetupBtn");
+    const mobileJumpBtn = document.getElementById("mobileJumpBtn");
+
+    const COUNTRIES = [
+      { code: "USA", name: "USA", primary: "#1d4ed8", secondary: "#ef4444", trim: "#ffffff", skin: "#fde68a" },
+      { code: "JPN", name: "Japan", primary: "#f8fafc", secondary: "#dc2626", trim: "#ef4444", skin: "#f5d0a9" },
+      { code: "BRA", name: "Brazil", primary: "#16a34a", secondary: "#facc15", trim: "#1d4ed8", skin: "#d99b66" },
+      { code: "KEN", name: "Kenya", primary: "#15803d", secondary: "#dc2626", trim: "#0f172a", skin: "#6b3e26" },
+      { code: "GBR", name: "Great Britain", primary: "#1e3a8a", secondary: "#e11d48", trim: "#ffffff", skin: "#fde68a" },
+      { code: "FRA", name: "France", primary: "#2563eb", secondary: "#f8fafc", trim: "#ef4444", skin: "#f6d5b0" },
+      { code: "JAM", name: "Jamaica", primary: "#facc15", secondary: "#15803d", trim: "#0f172a", skin: "#5c3317" },
+      { code: "AUS", name: "Australia", primary: "#047857", secondary: "#fbbf24", trim: "#fef08a", skin: "#f5cfa8" }
+    ];
+
+    const MODES = {
+      "100m": {
+        id: "100m",
+        name: "100m Hurdles",
+        shortTag: "100m",
+        desc: "Fast sprint with 7 hurdles.",
+        legs: [
+          {
+            label: "100m Hurdles",
+            length: 4600,
+            hurdles: [680, 1220, 1760, 2300, 2840, 3380, 3920],
+            waterPits: [],
+            barrierHeight: 25,
+            speedScale: 1.0,
+            drainRate: 24
+          }
+        ]
+      },
+      "400m": {
+        id: "400m",
+        name: "400m Hurdles",
+        shortTag: "400m",
+        desc: "Longer race with 12 hurdles & surge pacing.",
+        legs: [
+          {
+            label: "400m Hurdles",
+            length: 9200,
+            hurdles: [720, 1420, 2120, 2820, 3520, 4220, 4920, 5620, 6320, 7020, 7720, 8420],
+            waterPits: [],
+            barrierHeight: 25,
+            speedScale: 0.94,
+            drainRate: 30
+          }
+        ]
+      },
+      "steeplechase": {
+        id: "steeplechase",
+        name: "Steeplechase",
+        shortTag: "Water + Hurdles",
+        desc: "Heavy barriers plus splash water jumps!",
+        legs: [
+          {
+            label: "Steeplechase",
+            length: 7600,
+            hurdles: [750, 1550, 2350, 3950, 4750, 5550, 6350, 7050],
+            waterPits: [
+              { x: 3150, width: 150 },
+              { x: 6700, width: 150 }
+            ],
+            barrierHeight: 28,
+            speedScale: 0.92,
+            drainRate: 28
+          }
+        ]
+      },
+      "medley": {
+        id: "medley",
+        name: "Sprint Medley (100/200/400m)",
+        shortTag: "3 Legs",
+        desc: "Back-to-back 100m, 200m & 400m hurdle legs.",
+        legs: [
+          {
+            label: "Leg 1/3 · 100m",
+            length: 4400,
+            hurdles: [700, 1350, 2000, 2650, 3300, 3850],
+            waterPits: [],
+            barrierHeight: 25,
+            speedScale: 1.02,
+            drainRate: 24
+          },
+          {
+            label: "Leg 2/3 · 200m",
+            length: 6200,
+            hurdles: [760, 1520, 2280, 3040, 3800, 4560, 5320],
+            waterPits: [],
+            barrierHeight: 25,
+            speedScale: 0.97,
+            drainRate: 27
+          },
+          {
+            label: "Leg 3/3 · 400m",
+            length: 8400,
+            hurdles: [780, 1520, 2260, 3000, 3740, 4480, 5220, 5960, 6700, 7440],
+            waterPits: [],
+            barrierHeight: 25,
+            speedScale: 0.93,
+            drainRate: 31
+          }
+        ]
+      }
+    };
+
+    const SCREEN_RUNNER_X = 160;
+
+    const rivalConfigs = [
+      { y: 265, name: "Aether", country: COUNTRIES[4], baseSpeed: 312, skill: 0.92 },
+      { y: 315, name: "Solis", country: COUNTRIES[2], baseSpeed: 326, skill: 0.95 },
+      { y: 365, name: "Vesper", country: COUNTRIES[1], baseSpeed: 300, skill: 0.89 }
+    ];
+
+    let selectedCountryCode = "USA";
+    let selectedModeId = "100m";
+    let currentLegIndex = 0;
+
+    let state = "title";
+    let legTransitionTimer = 0;
+    let totalElapsedTime = 0;
+    let legElapsedTime = 0;
+    let surgeStamina = 100;
+    let runners = [];
+    let confetti = [];
+    let splashes = [];
+    let finishOrder = [];
+    let surgeHeld = false;
+    let lastTimestamp = 0;
+
+    function getSelectedCountry() {
+      return COUNTRIES.find((c) => c.code === selectedCountryCode) || COUNTRIES[0];
+    }
+
+    function getCurrentLeg() {
+      const mode = MODES[selectedModeId] || MODES["100m"];
+      return mode.legs[Math.min(currentLegIndex, mode.legs.length - 1)];
+    }
+
+    function getFinishX() {
+      return getCurrentLeg().length - 180;
+    }
+
+    function renderSetupSelectors() {
+      countryGrid.innerHTML = "";
+      COUNTRIES.forEach((c) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "country-btn" + (c.code === selectedCountryCode ? " selected" : "");
+        btn.innerHTML = `
+          <div class="swatch-pair">
+            <span style="background:${c.primary}"></span>
+            <span style="background:${c.secondary}"></span>
+            <span style="background:${c.trim}"></span>
+          </div>
+          <span>${c.code}</span>
+        `;
+        btn.addEventListener("click", () => {
+          selectedCountryCode = c.code;
+          runners = createRunnersForLeg();
+          renderSetupSelectors();
+          updateHud();
+        });
+        countryGrid.appendChild(btn);
+      });
+
+      modeList.innerHTML = "";
+      Object.values(MODES).forEach((m) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "mode-btn" + (m.id === selectedModeId ? " selected" : "");
+        btn.innerHTML = `
+          <div>
+            <div class="mode-title">${m.name}</div>
+            <div class="mode-desc">${m.desc}</div>
+          </div>
+          <span class="mode-tag">${m.shortTag}</span>
+        `;
+        btn.addEventListener("click", () => {
+          selectedModeId = m.id;
+          currentLegIndex = 0;
+          runners = createRunnersForLeg();
+          renderSetupSelectors();
+          updateHud();
+        });
+        modeList.appendChild(btn);
+      });
+    }
+
+    function createRunnersForLeg() {
+      const playerCountry = getSelectedCountry();
+      const leg = getCurrentLeg();
+      const scale = leg.speedScale;
+
+      const playerRunner = {
+        y: 215,
+        name: `You (${playerCountry.code})`,
+        isPlayer: true,
+        country: playerCountry,
+        x: 90,
+        z: 0,
+        vz: 0,
+        speed: 320 * scale,
+        baseSpeed: 320 * scale,
+        skill: 1,
+        stridePhase: 0,
+        stumbleTimer: 0,
+        splashTimer: 0,
+        finished: false,
+        finishTime: null
+      };
+
+      const rivals = rivalConfigs.map((rc) => ({
+        y: rc.y,
+        name: rc.name,
+        isPlayer: false,
+        country: rc.country,
+        x: 90,
+        z: 0,
+        vz: 0,
+        speed: rc.baseSpeed * scale,
+        baseSpeed: rc.baseSpeed * scale,
+        skill: rc.skill,
+        stridePhase: Math.random() * Math.PI * 2,
+        stumbleTimer: 0,
+        splashTimer: 0,
+        finished: false,
+        finishTime: null
+      }));
+
+      return [playerRunner, ...rivals];
+    }
+
+    function spawnConfetti(count = 220) {
+      const colors = ["#fbbf24", "#ef4444", "#3b82f6", "#10b981", "#ec4899", "#f97316", "#a855f7"];
+      for (let i = 0; i < count; i++) {
+        confetti.push({
+          x: Math.random() * canvas.width,
+          y: -20 - Math.random() * 260,
+          w: 6 + Math.random() * 7,
+          h: 4 + Math.random() * 5,
+          vx: (Math.random() - 0.5) * 140,
+          vy: 110 + Math.random() * 220,
+          rotation: Math.random() * Math.PI * 2,
+          vr: (Math.random() - 0.5) * 10,
+          color: colors[Math.floor(Math.random() * colors.length)]
+        });
+      }
+    }
+
+    function spawnSplash(x, y) {
+      for (let i = 0; i < 14; i++) {
+        splashes.push({
+          x,
+          y,
+          vx: (Math.random() - 0.5) * 150,
+          vy: -40 - Math.random() * 120,
+          life: 0.45 + Math.random() * 0.25,
+          maxLife: 0.7
+        });
+      }
+    }
+
+    function showTitleScreen() {
+      state = "title";
+      confetti = [];
+      splashes = [];
+      currentLegIndex = 0;
+      totalElapsedTime = 0;
+      legElapsedTime = 0;
+      surgeStamina = 100;
+      runners = createRunnersForLeg();
+      titleOverlay.classList.remove("hidden");
+      startOverlay.classList.add("hidden");
+      endOverlay.classList.add("hidden");
+      updateHud();
+    }
+
+    function openRulesAndSetup() {
+      state = "idle";
+      titleOverlay.classList.add("hidden");
+      endOverlay.classList.add("hidden");
+      startOverlay.classList.remove("hidden");
+      renderSetupSelectors();
+      updateHud();
+    }
+
+    function startNewRace() {
+      currentLegIndex = 0;
+      totalElapsedTime = 0;
+      legElapsedTime = 0;
+      surgeStamina = 100;
+      confetti = [];
+      splashes = [];
+      finishOrder = [];
+      runners = createRunnersForLeg();
+      lastTimestamp = performance.now();
+      state = "playing";
+      titleOverlay.classList.add("hidden");
+      startOverlay.classList.add("hidden");
+      endOverlay.classList.add("hidden");
+      updateHud();
+    }
+
+    function setupNextMedleyLeg() {
+      currentLegIndex += 1;
+      legElapsedTime = 0;
+      surgeStamina = Math.min(100, surgeStamina + 45);
+      splashes = [];
+      finishOrder = [];
+      runners = createRunnersForLeg();
+      state = "leg_transition";
+      legTransitionTimer = 1.35;
+      updateHud();
+    }
+
+    function openSetupOverlay() {
+      state = "idle";
+      confetti = [];
+      splashes = [];
+      currentLegIndex = 0;
+      totalElapsedTime = 0;
+      legElapsedTime = 0;
+      surgeStamina = 100;
+      runners = createRunnersForLeg();
+      titleOverlay.classList.add("hidden");
+      endOverlay.classList.add("hidden");
+      startOverlay.classList.remove("hidden");
+      renderSetupSelectors();
+      updateHud();
+    }
+
+    function triggerJump(runner) {
+      if (state !== "playing" || runner.finished) return;
+      if (runner.z === 0) {
+        runner.vz = 405;
+      }
+    }
+
+    function updateRunner(runner, dt) {
+      const leg = getCurrentLeg();
+      const finishX = getFinishX();
+
+      if (runner.stumbleTimer > 0) {
+        runner.stumbleTimer = Math.max(0, runner.stumbleTimer - dt);
+      }
+      if (runner.splashTimer > 0) {
+        runner.splashTimer = Math.max(0, runner.splashTimer - dt);
+      }
+
+      if (!runner.finished) {
+        let targetSpeed = runner.baseSpeed;
+        if (runner.isPlayer) {
+          const canSurge = surgeHeld && surgeStamina > 1;
+          targetSpeed = canSurge ? runner.baseSpeed * 1.24 : runner.baseSpeed;
+        } else {
+          const upcomingHurdle = leg.hurdles.find(
+            (hx) => hx > runner.x && hx - runner.x < 82
+          );
+          const upcomingPit = leg.waterPits.find(
+            (pit) => pit.x > runner.x && pit.x - runner.x < 95
+          );
+          const hazardX = upcomingPit ? upcomingPit.x : upcomingHurdle;
+          if (hazardX && runner.z === 0 && Math.random() < runner.skill * 0.26) {
+            triggerJump(runner);
+          }
+          targetSpeed = runner.baseSpeed + Math.sin(legElapsedTime * 2.3 + runner.y) * 16;
+        }
+
+        if (runner.stumbleTimer > 0) {
+          targetSpeed *= 0.56;
+        }
+        if (runner.splashTimer > 0) {
+          targetSpeed *= 0.62;
+        }
+
+        runner.speed += (targetSpeed - runner.speed) * Math.min(1, dt * 8);
+        runner.x += runner.speed * dt;
+        runner.stridePhase += (runner.speed / 28) * dt;
+
+        for (const hx of leg.hurdles) {
+          if (Math.abs(runner.x - hx) < 18 && runner.z < leg.barrierHeight) {
+            runner.stumbleTimer = 0.35;
+            runner.z = 6;
+            runner.vz = 110;
+          }
+        }
+
+        for (const pit of leg.waterPits) {
+          if (runner.x >= pit.x - 16 && runner.x <= pit.x + pit.width + 12 && runner.z < 14) {
+            if (runner.splashTimer <= 0) {
+              spawnSplash(runner.x, runner.y + 8);
+            }
+            runner.splashTimer = 0.42;
+          }
+        }
+
+        if (runner.x >= finishX) {
+          runner.x = finishX;
+          runner.finished = true;
+          runner.finishTime = legElapsedTime;
+          finishOrder.push(runner);
+
+          if (runner.isPlayer) {
+            const place = finishOrder.length;
+            const mode = MODES[selectedModeId];
+            if (mode.legs.length > 1 && currentLegIndex < mode.legs.length - 1) {
+              setupNextMedleyLeg();
+            } else {
+              state = "finished";
+              if (place === 1) {
+                spawnConfetti(240);
+                endTitle.textContent = "GOLD MEDAL!";
+                endMessage.textContent = `${mode.name}: 1st place in ${totalElapsedTime.toFixed(2)}s! You rock!`;
+              } else {
+                const suffixes = ["st", "nd", "rd", "th"];
+                endTitle.textContent = `FINISHED #${place}`;
+                endMessage.textContent = `${mode.name}: Finished ${place}${suffixes[place - 1] || "th"} in ${totalElapsedTime.toFixed(2)}s. Time your Sprint Surge!`;
+              }
+              endOverlay.classList.remove("hidden");
+            }
+          }
+        }
+      } else {
+        runner.x = Math.min(leg.length - 40, runner.x + runner.speed * 0.35 * dt);
+        runner.stridePhase += 8 * dt;
+      }
+
+      if (runner.z > 0 || runner.vz > 0) {
+        runner.z += runner.vz * dt;
+        runner.vz -= 1140 * dt;
+        if (runner.z <= 0) {
+          runner.z = 0;
+          runner.vz = 0;
+        }
+      }
+    }
+
+    function updateSplashes(dt) {
+      splashes = splashes
+        .map((s) => ({
+          ...s,
+          x: s.x + s.vx * dt,
+          y: s.y + s.vy * dt,
+          vy: s.vy + 420 * dt,
+          life: s.life - dt
+        }))
+        .filter((s) => s.life > 0);
+    }
+
+    function updateConfetti(dt) {
+      for (const c of confetti) {
+        c.x += c.vx * dt;
+        c.y += c.vy * dt;
+        c.rotation += c.vr * dt;
+        if (c.y > canvas.height + 20 && state === "finished") {
+          c.y = -15;
+          c.x = Math.random() * canvas.width;
+        }
+      }
+    }
+
+    function drawScene() {
+      const leg = getCurrentLeg();
+      const finishX = getFinishX();
+      const player = runners[0] || { x: 90 };
+      const cameraX = player.x - SCREEN_RUNNER_X;
+
+      const skyGrad = ctx.createLinearGradient(0, 0, 0, 185);
+      skyGrad.addColorStop(0, "#1d4ed8");
+      skyGrad.addColorStop(1, "#60a5fa");
+      ctx.fillStyle = skyGrad;
+      ctx.fillRect(0, 0, canvas.width, 185);
+
+      ctx.fillStyle = "#1e293b";
+      ctx.fillRect(0, 115, canvas.width, 70);
+      for (let i = 0; i < 45; i++) {
+        const sx =
+          (((i * 28 - cameraX * 0.25) % (canvas.width + 60)) + (canvas.width + 60)) %
+            (canvas.width + 60) -
+          30;
+        const sy = 126 + (i % 3) * 16;
+        ctx.fillStyle = ["#f87171", "#facc15", "#38bdf8", "#c084fc", "#4ade80"][i % 5];
+        ctx.beginPath();
+        ctx.arc(sx, sy, 4, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      ctx.fillStyle = "#c2410c";
+      ctx.fillRect(0, 185, canvas.width, canvas.height - 185);
+
+      for (const pit of leg.waterPits) {
+        const pitScreenX = pit.x - cameraX;
+        if (pitScreenX + pit.width < -30 || pitScreenX > canvas.width + 30) continue;
+        ctx.fillStyle = "#0284c7";
+        ctx.fillRect(pitScreenX, 192, pit.width, 200);
+        ctx.fillStyle = "#38bdf8";
+        ctx.fillRect(pitScreenX, 192, pit.width, 6);
+        ctx.strokeStyle = "#f8fafc";
+        ctx.lineWidth = 2;
+        ctx.strokeRect(pitScreenX, 192, pit.width, 200);
+      }
+
+      ctx.strokeStyle = "rgba(255, 255, 255, 0.65)";
+      ctx.lineWidth = 2;
+      [190, 240, 290, 340, 395].forEach((ly) => {
+        ctx.beginPath();
+        ctx.moveTo(0, ly);
+        ctx.lineTo(canvas.width, ly);
+        ctx.stroke();
+      });
+
+      for (const hx of leg.hurdles) {
+        const screenX = hx - cameraX;
+        if (screenX < -40 || screenX > canvas.width + 40) continue;
+
+        runners.forEach((r, idx) => {
+          const baseY = r.y + 8;
+          ctx.fillStyle = "#f8fafc";
+          ctx.fillRect(screenX - 10, baseY - 22, 4, 22);
+          ctx.fillRect(screenX + 8, baseY - 22, 4, 22);
+          ctx.fillStyle = idx % 2 === 0 ? "#ffffff" : "#fef08a";
+          ctx.fillRect(screenX - 14, baseY - 25, 30, 5);
+        });
+      }
+
+      const finishScreenX = finishX - cameraX;
+      if (finishScreenX > -60 && finishScreenX < canvas.width + 60) {
+        ctx.fillStyle = "#ffffff";
+        ctx.fillRect(finishScreenX - 4, 185, 8, canvas.height - 185);
+        ctx.fillStyle = "#fbbf24";
+        ctx.fillRect(finishScreenX - 24, 130, 48, 22);
+        ctx.fillStyle = "#0f172a";
+        ctx.font = "bold 11px sans-serif";
+        ctx.textAlign = "center";
+        ctx.fillText("FINISH", finishScreenX, 145);
+      }
+
+      const sortedRunners = [...runners].sort((a, b) => a.y - b.y);
+      for (const r of sortedRunners) {
+        const rx = r.x - cameraX;
+        const groundY = r.y;
+        const bodyY = groundY - r.z;
+
+        ctx.fillStyle = "rgba(0, 0, 0, 0.35)";
+        ctx.beginPath();
+        ctx.ellipse(rx, groundY + 12, Math.max(8, 16 - r.z * 0.15), 5, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        const legSwing = Math.sin(r.stridePhase) * 11;
+        ctx.strokeStyle = r.country.trim;
+        ctx.lineWidth = 4;
+        ctx.beginPath();
+        ctx.moveTo(rx, bodyY - 2);
+        ctx.lineTo(rx + legSwing, bodyY + 11);
+        ctx.moveTo(rx, bodyY - 2);
+        ctx.lineTo(rx - legSwing, bodyY + 11);
+        ctx.stroke();
+
+        ctx.fillStyle = r.country.primary;
+        ctx.fillRect(rx - 8, bodyY - 18, 16, 17);
+
+        ctx.fillStyle = r.country.secondary;
+        ctx.fillRect(rx - 8, bodyY - 12, 16, 5);
+
+        ctx.fillStyle = r.country.skin;
+        ctx.beginPath();
+        ctx.arc(rx + 2, bodyY - 25, 7, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = r.country.secondary;
+        ctx.fillRect(rx - 4, bodyY - 29, 12, 3);
+
+        ctx.fillStyle = "#ffffff";
+        ctx.font = "bold 11px sans-serif";
+        ctx.textAlign = "center";
+        ctx.fillText(r.name, rx, bodyY - 37);
+      }
+
+      for (const s of splashes) {
+        const sx = s.x - cameraX;
+        ctx.fillStyle = `rgba(125, 211, 252, ${Math.max(0, s.life / s.maxLife)})`;
+        ctx.beginPath();
+        ctx.arc(sx, s.y, 3.5, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      if (state === "leg_transition") {
+        ctx.fillStyle = "rgba(15, 23, 42, 0.65)";
+        ctx.fillRect(0, 170, canvas.width, 90);
+        ctx.fillStyle = "#fbbf24";
+        ctx.font = "bold 24px sans-serif";
+        ctx.textAlign = "center";
+        ctx.fillText(`NEXT LEG: ${leg.label.toUpperCase()}`, canvas.width / 2, 212);
+        ctx.fillStyle = "#f8fafc";
+        ctx.font = "600 14px sans-serif";
+        ctx.fillText("Surge stamina partially recharged — get ready!", canvas.width / 2, 238);
+      }
+
+      for (const c of confetti) {
+        ctx.save();
+        ctx.translate(c.x, c.y);
+        ctx.rotate(c.rotation);
+        ctx.fillStyle = c.color;
+        ctx.fillRect(-c.w / 2, -c.h / 2, c.w, c.h);
+        ctx.restore();
+      }
+    }
+
+    function updateHud() {
+      const player = runners[0];
+      const leg = getCurrentLeg();
+      const finishX = getFinishX();
+      if (!player) return;
+
+      const sorted = [...runners].sort((a, b) => b.x - a.x);
+      const place = sorted.findIndex((r) => r.isPlayer) + 1;
+      const suffixes = ["st", "nd", "rd", "th"];
+      const pct = Math.min(100, Math.max(0, Math.round(((player.x - 90) / (finishX - 90)) * 100)));
+
+      rankHud.textContent = `Place: ${place}${suffixes[place - 1] || "th"} / ${runners.length}`;
+      modeHud.textContent = `Mode: ${leg.label}`;
+      staminaHud.textContent = `Surge: ${Math.round(surgeStamina)}%`;
+      progressHud.textContent = `Progress: ${pct}%`;
+      timerHud.textContent = `Time: ${totalElapsedTime.toFixed(1)}s`;
+    }
+
+    function loop(timestamp) {
+      if (!lastTimestamp) lastTimestamp = timestamp;
+      const dt = Math.min(0.05, (timestamp - lastTimestamp) / 1000);
+      lastTimestamp = timestamp;
+
+      if (state === "playing") {
+        const leg = getCurrentLeg();
+        totalElapsedTime += dt;
+        legElapsedTime += dt;
+
+        if (surgeHeld && surgeStamina > 0) {
+          surgeStamina = Math.max(0, surgeStamina - leg.drainRate * dt);
+        } else {
+          surgeStamina = Math.min(100, surgeStamina + 14 * dt);
+        }
+
+        runners.forEach((r) => updateRunner(r, dt));
+        updateSplashes(dt);
+        updateHud();
+      } else if (state === "leg_transition") {
+        legTransitionTimer -= dt;
+        updateSplashes(dt);
+        if (legTransitionTimer <= 0) {
+          state = "playing";
+        }
+      } else if (state === "finished") {
+        runners.forEach((r) => updateRunner(r, dt));
+        updateSplashes(dt);
+        updateConfetti(dt);
+      }
+
+      drawScene();
+      requestAnimationFrame(loop);
+    }
+
+    window.addEventListener("keydown", (e) => {
+      if (e.code === "Space" || e.code === "ArrowUp") {
+        e.preventDefault();
+        if (state === "title" && !titleOverlay.classList.contains("hidden")) {
+          openRulesAndSetup();
+        } else if (state === "idle" && !startOverlay.classList.contains("hidden")) {
+          startNewRace();
+        } else if (runners[0]) {
+          triggerJump(runners[0]);
+        }
+      }
+      if (e.code === "ArrowRight" || e.code === "KeyD") {
+        surgeHeld = true;
+      }
+    });
+
+    window.addEventListener("keyup", (e) => {
+      if (e.code === "ArrowRight" || e.code === "KeyD") {
+        surgeHeld = false;
+      }
+    });
+
+    mobileJumpBtn.addEventListener("click", () => {
+      if (state === "playing" && runners[0]) {
+        triggerJump(runners[0]);
+      }
+    });
+
+    openRulesBtn.addEventListener("click", openRulesAndSetup);
+    quickRaceBtn.addEventListener("click", startNewRace);
+    backToTitleBtn.addEventListener("click", showTitleScreen);
+    startBtn.addEventListener("click", startNewRace);
+    restartBtn.addEventListener("click", startNewRace);
+    changeSetupBtn.addEventListener("click", openSetupOverlay);
+
+    renderSetupSelectors();
+    runners = createRunnersForLeg();
+    updateHud();
+    requestAnimationFrame(loop);
+  </script>
+</body>
+</html>

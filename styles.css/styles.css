@@ -1,0 +1,10 @@
+/* Header Image Framing & Subtle Overlay so white text stays crisp */
+header.masthead {
+    min-height: 85vh;          /* Makes the banner taller so it doesn't cut off too high */
+    padding-top: 12rem;        /* Adds space above your name */
+    padding-bottom: 12rem;     /* Adds space below your subtitle */
+    display: flex;
+    align-items: center;       /* Keeps your name & subtitle centered */
+    background-position: center bottom; /* Shifts the Earth image framing */
+    background-size: cover;
+}

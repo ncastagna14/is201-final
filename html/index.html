@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+        <meta name="description" content="Personal portfolio and resume for Nicole Castagna" />
+        <meta name="author" content="Nicole Castagna" />
+        <title>Nicole Castagna</title>
+        <!-- Font Awesome icons (free version)-->
+        <script src="https://use.fontawesome.com/releases/v6.3.0/js/all.js" crossorigin="anonymous"></script>
+        <!-- Google fonts-->
+        <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;1,400&family=Open+Sans:wght@300;400;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,400&display=swap" rel="stylesheet" />
+        <!-- Core theme CSS (includes Bootstrap)-->
+        <link href="https://cdn.jsdelivr.net/npm/startbootstrap-clean-blog@6.0.9/dist/css/styles.css" rel="stylesheet" />
+        
+        <!-- Elevated Aesthetic Styling -->
+        <style>
+            :root {
+                --bg-cream: #FAF8F5;
+                --card-white: #FFFFFF;
+                --text-espresso: #2D2824;
+                --text-taupe: #6E655F;
+                --accent-sage: #6B7B6E;
+                --accent-sage-dark: #566459;
+                --accent-sage-light: #EEF1EE;
+                --border-sand: #E8E1D9;
+            }
+
+            html {
+                scroll-behavior: smooth;
+            }
+
+            body {
+                background-color: var(--bg-cream);
+                color: var(--text-espresso);
+                font-family: 'Open Sans', sans-serif;
+            }
+
+            /* Navbar Polish */
+            #mainNav .navbar-brand {
+                font-family: 'Playfair Display', serif;
+                letter-spacing: 0.03em;
+            }
+
+            #mainNav .navbar-nav > li.nav-item > a.nav-link {
+                font-size: 0.75rem;
+                letter-spacing: 0.14em;
+            }
+
+            #mainNav .navbar-brand:hover,
+            #mainNav .navbar-nav > li.nav-item > a.nav-link:hover {
+                color: var(--accent-sage) !important;
+            }
+
+            /* Hero Header Overlay & Typography */
+            header.masthead {
+                margin-bottom: 4rem;
+            }
+
+            header.masthead:before {
+                background: linear-gradient(180deg, rgba(35, 30, 26, 0.42) 0%, rgba(45, 38, 32, 0.58) 100%);
+                opacity: 1;
+            }
+
+            header.masthead .site-heading h1 {
+                font-family: 'Playfair Display', serif;
+                font-weight: 700;
+                letter-spacing: 0.02em;
+                color: #FFFDFB;
+                text-shadow: 0 4px 18px rgba(0, 0, 0, 0.35);
+            }
+
+            header.masthead .site-heading .subheading {
+                font-family: 'Lora', serif;
+                font-style: italic;
+                font-size: 1.25rem;
+                letter-spacing: 0.02em;
+                color: #F3EDE6;
+                margin-top: 0.75rem;
+            }
+
+            /* Section Headings */
+            .section-header-wrap {
+                margin-bottom: 2rem;
+            }
+
+            .section-eyebrow {
+                display: block;
+                font-size: 0.72rem;
+                font-weight: 700;
+                letter-spacing: 0.18em;
+                text-transform: uppercase;
+                color: var(--accent-sage);
+                margin-bottom: 0.35rem;
+            }
+
+            .section-heading {
+                font-family: 'Playfair Display', serif;
+                color: var(--text-espresso);
+                font-size: 2rem;
+                font-weight: 700;
+                margin: 0;
+            }
+
+            .section-divider {
+                width: 48px;
+                height: 2px;
+                background-color: var(--accent-sage);
+                margin-top: 0.85rem;
+                border: none;
+                opacity: 1;
+            }
+
+            /* Editorial Resume Cards */
+            .resume-card {
+                background-color: var(--card-white);
+                border: 1px solid var(--border-sand);
+                border-radius: 14px;
+                padding: 1.75rem 2rem;
+                margin-bottom: 1.25rem;
+                box-shadow: 0 6px 24px rgba(45, 40, 36, 0.04);
+                transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+            }
+
+            .resume-card:hover {
+                transform: translateY(-3px);
+                box-shadow: 0 12px 28px rgba(45, 40, 36, 0.08);
+                border-color: #D5CBBF;
+            }
+
+            .resume-pill {
+                display: inline-block;
+                background-color: var(--accent-sage-light);
+                color: var(--accent-sage);
+                font-size: 0.72rem;
+                font-weight: 700;
+                letter-spacing: 0.08em;
+                text-transform: uppercase;
+                padding: 0.3rem 0.75rem;
+                border-radius: 999px;
+                margin-bottom: 0.75rem;
+            }
+
+            .resume-card .post-title {
+                font-family: 'Playfair Display', serif;
+                color: var(--text-espresso);
+                font-size: 1.45rem;
+                font-weight: 700;
+                margin-bottom: 0.3rem;
+            }
+
+            .resume-card .post-subtitle {
+                font-family: 'Lora', serif;
+                color: var(--text-taupe);
+                font-weight: 400;
+                font-size: 1.1rem;
+                margin-bottom: 0;
+            }
+
+            /* About Photo & Bio Layout */
+            .about-photo-frame {
+                background-color: var(--card-white);
+                border: 1px solid var(--border-sand);
+                border-radius: 14px;
+                padding: 0.5rem;
+                box-shadow: 0 6px 24px rgba(45, 40, 36, 0.06);
+                transition: transform 0.25s ease, box-shadow 0.25s ease;
+            }
+
+            .about-photo-frame:hover {
+                transform: translateY(-3px);
+                box-shadow: 0 12px 28px rgba(45, 40, 36, 0.1);
+            }
+
+            .about-photo {
+                width: 100%;
+                aspect-ratio: 4 / 5;
+                object-fit: cover;
+                object-position: center top;
+                border-radius: 10px;
+                display: block;
+            }
+
+            .about-text {
+                font-family: 'Lora', serif;
+                color: var(--text-espresso);
+                font-size: 1.05rem;
+                line-height: 1.75;
+                margin: 0;
+            }
+
+            /* Footer & LinkedIn Button */
+            footer.border-top {
+                border-top: 1px solid var(--border-sand) !important;
+                margin-top: 4rem;
+                padding: 3rem 0;
+            }
+
+            .linkedin-btn {
+                display: inline-flex;
+                align-items: center;
+                gap: 0.55rem;
+                background-color: var(--card-white);
+                color: var(--text-espresso);
+                border: 1px solid var(--border-sand);
+                border-radius: 999px;
+                padding: 0.65rem 1.4rem;
+                font-size: 0.85rem;
+                font-weight: 600;
+                letter-spacing: 0.04em;
+                text-decoration: none;
+                box-shadow: 0 4px 14px rgba(45, 40, 36, 0.04);
+                transition: all 0.25s ease;
+                margin-bottom: 1.25rem;
+            }
+
+            .linkedin-btn i,
+            .linkedin-btn svg {
+                color: var(--accent-sage);
+                font-size: 1.05rem;
+                transition: color 0.25s ease;
+            }
+
+            .linkedin-btn:hover {
+                background-color: var(--accent-sage);
+                border-color: var(--accent-sage);
+                color: #FFFFFF;
+                transform: translateY(-2px);
+                box-shadow: 0 8px 20px rgba(107, 123, 110, 0.22);
+            }
+
+            .linkedin-btn:hover i,
+            .linkedin-btn:hover svg {
+                color: #FFFFFF;
+            }
+
+            footer .small {
+                color: var(--text-taupe) !important;
+                letter-spacing: 0.04em;
+            }
+        </style>
+    </head>
+    <body>
+        <!-- Navigation-->
+        <nav class="navbar navbar-expand-lg navbar-light" id="mainNav">
+            <div class="container px-4 px-lg-5">
+                <a class="navbar-brand" href="#">Nicole Castagna</a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarResponsive" aria-controls="navbarResponsive" aria-expanded="false" aria-label="Toggle navigation">
+                    Menu
+                    <i class="fas fa-bars"></i>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarResponsive">
+                    <ul class="navbar-nav ms-auto py-4 py-lg-0">
+                        <li class="nav-item"><a class="nav-link px-lg-3 py-3 py-lg-4" href="#">Home</a></li>
+                        <li class="nav-item"><a class="nav-link px-lg-3 py-3 py-lg-4" href="#about">About</a></li>
+                        <li class="nav-item"><a class="nav-link px-lg-3 py-3 py-lg-4" href="#education">Education</a></li>
+                        <li class="nav-item"><a class="nav-link px-lg-3 py-3 py-lg-4" href="#experience">Experience</a></li>
+                        <li class="nav-item"><a class="nav-link px-lg-3 py-3 py-lg-4" href="scratch.html">My Website</a></li>
+                        <li class="nav-item">
+                            <a class="nav-link px-lg-3 py-3 py-lg-4" href="https://www.linkedin.com/feed/" target="_blank" rel="noopener noreferrer">
+                                <i class="fab fa-linkedin me-1"></i> LinkedIn
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Page Header-->
+        <header class="masthead" style="background-image: url('https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1920&q=80')">
+            <div class="container position-relative px-4 px-lg-5">
+                <div class="row gx-4 gx-lg-5 justify-content-center">
+                    <div class="col-md-10 col-lg-8 col-xl-7">
+                        <div class="site-heading">
+                            <h1>Nicole Castagna</h1>
+                            <span class="subheading">Pre-Business Student at Brigham Young University</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content-->
+        <div class="container px-4 px-lg-5">
+            <div class="row gx-4 gx-lg-5 justify-content-center">
+                <div class="col-md-10 col-lg-9 col-xl-8">
+
+                    <!-- About Section-->
+                    <section id="about" class="mb-5">
+                        <div class="section-header-wrap">
+                            <span class="section-eyebrow">Introduction</span>
+                            <h2 class="section-heading">About</h2>
+                            <hr class="section-divider" />
+                        </div>
+
+                        <div class="row g-4 align-items-center">
+                            <div class="col-md-5">
+                                <div class="about-photo-frame">
+                                    <img 
+                                        src="Headshot.jpeg" 
+                                        alt="Nicole Castagna Headshot" 
+                                        class="about-photo" 
+                                    />
+                                </div>
+                            </div>
+                            <div class="col-md-7">
+                                <div class="resume-card mb-0">
+                                    <p class="about-text">
+                                        Hi, I’m Nicole! I’m a Pre-Business student at Brigham Young University with a strong interest in marketing, human resources, organization, and people-focused operations. I have a passion for working collaboratively and developing customer-focused solutions. In my free time, I love to run, be in nature, and watch documentaries. I'd love to connect with you!
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                    
+                    <!-- Education Section-->
+                    <section id="education" class="mb-5 pt-3">
+                        <div class="section-header-wrap">
+                            <span class="section-eyebrow">Academic Background</span>
+                            <h2 class="section-heading">Education</h2>
+                            <hr class="section-divider" />
+                        </div>
+                        
+                        <div class="resume-card">
+                            <span class="resume-pill">2023-2029</span>
+                            <h3 class="post-title">Brigham Young University</h3>
+                            <h4 class="post-subtitle">Pre-Business</h4>
+                        </div>
+                        
+                        <div class="resume-card">
+                            <span class="resume-pill">2019-2023</span>
+                            <h3 class="post-title">Mercy Burlingame High School</h3>
+                            <h4 class="post-subtitle">High School Diploma</h4>
+                            <ul style="padding-left: 1.25rem; margin-bottom: 0; color: var(--text-taupe); font-size: 0.98rem; line-height: 1.65;">
+                                <li class="mb-2">Activities and societies: Student Council Junior/Senior year, Student Ambassador (4 years), English Honor Society, Rho Khappa Honor Society, Math Honor Society, Self Care Club Co-President (2021-2023), Mercy Volleyball & Cross Country</li>
+                        </div>
+                    </section>
+
+                    <!-- Experience Section-->
+                    <section id="experience" class="mb-5 pt-3">
+                        <div class="section-header-wrap">
+                            <span class="section-eyebrow">Work History</span>
+                            <h2 class="section-heading">Experience</h2>
+                            <hr class="section-divider" />
+                        </div>
+                        
+                        <div class="resume-card">
+                            <span class="resume-pill">Jan 2024 - Dec 2024 · 1 yr </span>
+                            <h3 class="post-title">HR Representative</h3>
+                            <h4 class="post-subtitle mb-3">BYU Sports Camps</h4>
+                            <ul style="padding-left: 1.25rem; margin-bottom: 0; color: var(--text-taupe); font-size: 0.98rem; line-height: 1.65;">
+                                <li class="mb-2">Managed core HR functions—including onboarding, hiring logistics, and compliance—for a seasonal team of 45+ BYU Sports Camps staff members.</li>
+                                <li class="mb-2">Handled all aspects of hiring communication, from interview scheduling to onboarding paperwork and background check coordination, to keep recruitment running smoothly.</li>
+                                <li class="mb-2">Reviewed and approved weekly timecards, catching and correcting payroll discrepancies to ensure accurate employee compensation.</li>
+                                <li class="mb-0">Kept employee records current and provided input on staffing and scheduling decisions to boost overall workforce efficiency.</li>
+                            </ul>
+                        </div>
+                        <!-- Volunteer Section-->
+                    <section id="volunteer" class="mb-5 pt-3">
+                        <div class="section-header-wrap">
+                            <span class="section-eyebrow">Community Service</span>
+                            <h2 class="section-heading">Volunteer</h2>
+                            <hr class="section-divider" />
+                        </div>
+
+                        <div class="resume-card">
+                            <span class="resume-pill">Feb 2025 – Aug 2026 · 1 yr 7 mos</span>
+                            <h3 class="post-title">Volunteer Representative</h3>
+                            <h4 class="post-subtitle mb-3">The Church of Jesus Christ of Latter-day Saints</h4>
+                            <ul style="padding-left: 1.25rem; margin-bottom: 0; color: var(--text-taupe); font-size: 0.98rem; line-height: 1.65;">
+                                <li class="mb-2">Supported individuals and families throughout the Greater London region, identifying needs and providing tailored resources, guidance, and ongoing follow-up to help them navigate personal and community challenges.</li>
+                                <li class="mb-2">Planned and delivered weekly lessons on faith, service, and life skills to community members and fellow volunteers, adapting content and teaching styles to fit a wide range of backgrounds and needs.</li>
+                                <li class="mb-2">Organized and led local service projects in partnership with community members and local organizations to address needs across assigned areas.</li>
+                                <li class="mb-0">Trained and mentored incoming volunteer representatives on effective teaching, communication, and time management, helping them build confidence and adjust to their roles and responsibilities.</li>
+                            </ul>
+                        </div>
+                    </section>
+                    </section>
+                        </div>
+                    </section>
+
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer-->
+        <footer class="border-top">
+            <div class="container px-4 px-lg-5">
+                <div class="row gx-4 gx-lg-5 justify-content-center">
+                    <div class="col-md-10 col-lg-8 col-xl-7 text-center">
+                        <a href="https://www.linkedin.com/in/nicole-castagna-76a71b249/" target="_blank" rel="noopener noreferrer" class="linkedin-btn">
+                            <i class="fab fa-linkedin"></i>
+                            <span>Connect on LinkedIn</span>
+                        </a>
+                        <div class="small text-center fst-italic">Copyright © Nicole Castagna 2026</div>
+                    </div>
+                </div>
+            </div>
+        </footer>
+
+        <!-- Bootstrap core JS-->
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script>
+        <!-- Core theme JS-->
+        <script src="https://cdn.jsdelivr.net/npm/startbootstrap-clean-blog@6.0.9/dist/js/scripts.js"></script>
+    </body>
+</html>

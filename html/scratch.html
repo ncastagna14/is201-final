@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nicole's Running Adventures</title>
+
+    <!-- Google Fonts for a clean, modern look -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,600;1,400&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+    <!-- All your styles built right in so the path can't break -->
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* 1. Custom warm cream-to-sage background gradient, font family, and font color */
+        body {
+            background: linear-gradient(135deg, #fdf8f2 0%, #eef4f0 100%);
+            color: #2b332f;
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            padding: 0;
+            line-height: 1.7;
+        }
+
+        /* 2. Centered, Aesthetic Title Box with Gradient & Coral Accent */
+        .header-box {
+            max-width: 720px;
+            margin: 45px auto 45px auto;
+            background: linear-gradient(135deg, #244234 0%, #355e4b 100%);
+            color: #ffffff;
+            text-align: center;
+            padding: 45px 30px;
+            border-radius: 20px;
+            border: 2px solid #e07a5f;
+            outline: 6px solid #244234;
+            box-shadow: 0 14px 35px rgba(36, 66, 52, 0.25);
+        }
+
+        .header-box h1 {
+            font-family: 'Lora', serif;
+            font-size: 2.9rem;
+            margin: 15px 0 10px 0;
+            letter-spacing: 0.5px;
+            color: #fffaf3;
+        }
+
+        .subtitle {
+            color: #f2cc8f;
+            font-size: 1.05rem;
+            font-weight: 400;
+            margin: 0;
+        }
+
+        /* Pill-style Navigation links inside header */
+        .nav-links {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 18px;
+        }
+
+        .nav-links a {
+            background-color: rgba(255, 255, 255, 0.12);
+            color: #fffaf3;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.88rem;
+            padding: 7px 16px;
+            border-radius: 20px;
+            border: 1px solid rgba(242, 204, 143, 0.4);
+            transition: all 0.25s ease;
+        }
+
+        .nav-links a:hover {
+            background-color: #e07a5f;
+            color: #ffffff;
+            border-color: #e07a5f;
+        }
+
+        /* 3. Main Content Positioning Div */
+        .main-container {
+            max-width: 780px;
+            margin: 0 auto 50px auto;
+            padding: 0 20px;
+        }
+
+        /* 4. Content Cards Div Styling with Colored Top Accent */
+        .content-card {
+            background-color: #ffffff;
+            border-radius: 16px;
+            padding: 35px 40px;
+            margin-bottom: 32px;
+            border-top: 5px solid #e07a5f;
+            box-shadow: 0 8px 25px rgba(43, 51, 47, 0.07);
+        }
+
+        .content-card:nth-child(2) {
+            border-top-color: #3d7058;
+        }
+
+        .content-card:nth-child(3) {
+            border-top-color: #e8a848;
+        }
+
+        .content-card h2 {
+            font-family: 'Lora', serif;
+            color: #244234;
+            font-size: 1.85rem;
+            margin-top: 0;
+            padding-bottom: 12px;
+        }
+
+        /* List Styling */
+        ul, ol {
+            padding-left: 22px;
+        }
+
+        li {
+            margin-bottom: 12px;
+        }
+
+        li strong {
+            color: #c85a3d;
+        }
+
+        .race-list ul {
+            margin-top: 8px;
+            background-color: #f9f6f0;
+            padding: 12px 20px 12px 32px;
+            border-radius: 10px;
+            border-left: 3px solid #3d7058;
+            color: #4a5751;
+            font-size: 0.95rem;
+        }
+
+        /* Responsive YouTube Video Wrapper */
+        .video-container {
+            position: relative;
+            padding-bottom: 56.25%;
+            height: 0;
+            overflow: hidden;
+            border-radius: 12px;
+            margin-top: 20px;
+            border: 2px solid #f2ebe1;
+        }
+
+        .video-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        /* Embedded App Card */
+        .app-card .launch-row {
+            margin: 6px 0 10px 0;
+        }
+
+        .app-card iframe {
+            display: block;
+            width: 100%;
+            height: 540px;
+            margin: 0;
+            border: 2px solid #334155;
+            border-radius: 12px;
+            background: #0f172a;
+        }
+
+        /* Footer Button Styling */
+        .footer-nav {
+            text-align: center;
+            margin: 30px 0;
+        }
+
+        .footer-nav a {
+            display: inline-block;
+            padding: 10px 22px;
+            background-color: #e07a5f;
+            color: #ffffff;
+            text-decoration: none;
+            border-radius: 25px;
+            font-weight: 600;
+            font-size: 0.92rem;
+            box-shadow: 0 4px 12px rgba(224, 122, 95, 0.35);
+            transition: all 0.2s ease;
+        }
+
+        .footer-nav a:hover {
+            background-color: #f2cc8f;
+            color: #244234;
+        }
+    </style>
+</head>
+<body id="top">
+
+    <!-- DIV 1: Header / Hero Banner -->
+    <div class="header-box">
+        <div class="nav-links">
+            <a href="index.html">← Back to Portfolio</a>
+            <a href="#inspiration-video">Jump to Video ↓</a>
+            <a href="#tableau-section">Jump to Data ↓</a>
+            <a href="#app-link-section">Jump to Game ↓</a>
+        </div>
+        <h1>Nicole's Running Adventures</h1>
+        <p class="subtitle">Recording Miles, chasing PR's, and enjoying life</p>
+    </div>
+
+    <!-- DIV 2: Main Content Container -->
+    <div class="main-container">
+
+        <!-- Card 1: Nested Lists & Race Photos -->
+        <div class="content-card">
+            <div style="display: flex; justify-content: center; align-items: stretch; gap: 16px; margin-bottom: 24px; flex-wrap: wrap;">
+                <img src="HauntedHalf.jpeg" alt="Haunted Half" style="flex: 1; min-width: 180px; max-width: 300px; height: 320px; object-fit: cover; border-radius: 12px;">
+                <img src="HobbleCreekHalf.jpeg" alt="Hobble Creek Half Marathon" style="flex: 1; min-width: 180px; max-width: 300px; height: 320px; object-fit: cover; border-radius: 12px;">
+                <img src="Carlsbad.jpeg" alt="Carlsbad Marathon" style="flex: 1; min-width: 180px; max-width: 300px; height: 320px; object-fit: cover; border-radius: 12px;">
+            </div>
+
+            <h2>Races I've Run & Want to Run</h2>
+            <p>Races I've Run:</p>
+
+            <ol class="race-list">
+                <li>
+                    <strong>Provo Haunted Half</strong>
+                    <ul>
+                        <li>Location: Provo Canyon, Utah</li>
+                        <li>Vibe: Fast downhill course with Halloween costumes and fall leaves</li>
+                    </ul>
+                </li>
+                <li>
+                    <strong>Hobble Creek Half</strong>
+                    <ul>
+                        <li>Location: Springville, Utah</li>
+                        <li>Vibe: Peaceful canyon scenery and a great late-summer challenge</li>
+                    </ul>
+                </li>
+                <li>
+                    <strong>Carlsbad Marathon</strong>
+                    <ul>
+                        <li>Location: Carlsbad, California</li>
+                        <li>Vibe: Miles of breathtaking Pacific Ocean coastline views</li>
+                    </ul>
+                </li>
+            </ol>
+
+            <h2>Races I'd Like to Run</h2>
+            <ol class="race-list">
+                <li>
+                    <strong>St. George Marathon</strong>
+                    <ul>
+                        <li>Location: St. George, Utah</li>
+                        <li>Vibe: Scenic point-to-point downhill course through red rock canyon views</li>
+                    </ul>
+                </li>
+                <li>
+                    <strong>Boston Marathon</strong>
+                    <ul>
+                        <li>Location: Boston, Massachusetts</li>
+                        <li>Vibe: The oldest annual marathon in the world and a bucket-list qualifier race</li>
+                    </ul>
+                </li>
+                <li>
+                    <strong>London Marathon</strong>
+                    <ul>
+                        <li>Location: London, England</li>
+                        <li>Vibe: Iconic World Marathon Major passing historic landmarks along the River Thames</li>
+                    </ul>
+                </li>
+            </ol>
+        </div>
+
+        <!-- Card 2: Embedded YouTube Video -->
+        <div class="content-card" id="inspiration-video">
+            <h2>Race Day Motivation</h2>
+            <p>Whenever training gets tough, watching this video reminds me why I love the sport.</p>
+
+            <div class="video-container">
+                <iframe
+                    width="560"
+                    height="315"
+                    src="https://www.youtube.com/embed/EWnxrzS_xrY"
+                    title="RUNNING MOTIVATION - Alica Schmidt - Why running?"
+                    frameborder="0"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                    allowfullscreen>
+                </iframe>
+            </div>
+        </div>
+
+        <!-- Card 3: Live Interactive Tableau Visualization -->
+        <div class="content-card" id="tableau-section">
+            <h2>Boston Marathon Qualifier & Race Data</h2>
+            <p>Explore interactive finisher counts, qualifier buffers, and race statistics across one of the most prestigious races in the country:</p>
+
+            <div class="tableau-container" style="position: relative; width: 100%; height: 610px; overflow: hidden; border: 1px solid #e0dcd3; border-radius: 10px; background: #ffffff;">
+                <div style="position: absolute; top: 382px; right: 20px; width: 185px; height: 140px; background: #ffffff; z-index: 10; pointer-events: none;"></div>
+
+                <div class="tableauPlaceholder" id="viz1734388400000" style="position: relative; width: 1150px; height: 960px; transform: scale(0.62); transform-origin: top left;">
+                    <noscript>
+                        <a href="#"><img alt="Boston Cutoff Tracker" src="https://public.tableau.com/static/images/20/2028BostonMarathonCutoffTimeTracker/BostonCutoffTracker/1_rss.png" style="border: none;" /></a>
+                    </noscript>
+                    <object class="tableauViz" style="display: none;">
+                        <param name="host_url" value="https%3A%2F%2Fpublic.tableau.com%2F" />
+                        <param name="embed_code_version" value="3" />
+                        <param name="site_root" value="" />
+                        <param name="name" value="2028BostonMarathonCutoffTimeTracker/BostonCutoffTracker" />
+                        <param name="tabs" value="no" />
+                        <param name="toolbar" value="yes" />
+                        <param name="static_image" value="https://public.tableau.com/static/images/20/2028BostonMarathonCutoffTimeTracker/BostonCutoffTracker/1.png" />
+                        <param name="animate_transition" value="yes" />
+                        <param name="display_static_image" value="yes" />
+                        <param name="display_spinner" value="yes" />
+                        <param name="display_overlay" value="yes" />
+                        <param name="display_count" value="yes" />
+                        <param name="language" value="en-US" />
+                        <param name="device" value="desktop" />
+                    </object>
+                </div>
+                <script type="text/javascript">
+                    var divElement = document.getElementById('viz1734388400000');
+                    var vizElement = divElement.getElementsByTagName('object')[0];
+                    vizElement.style.width = '1150px';
+                    vizElement.style.height = '960px';
+                    var scriptElement = document.createElement('script');
+                    scriptElement.src = 'https://public.tableau.com/javascripts/api/viz_v1.js';
+                    vizElement.parentNode.insertBefore(scriptElement, vizElement);
+                </script>
+            </div>
+        </div>
+
+        <!-- Card 4: Olympic Dash App -->
+        <div class="content-card app-card" id="app-link-section">
+            <h2>Olympic Dash App</h2>
+            <p class="launch-row">
+                <a href="app.html">Launch the Olympic Dash App →</a>
+            </p>
+            <iframe
+                src="app.html"
+                title="Olympic Hurdles App"
+                width="100%"
+                height="540"
+                style="display: block; margin: 0; border: none;"
+                loading="lazy">
+            </iframe>
+        </div>
+
+        <!-- Footer Navigation Back to Portfolio -->
+        <div class="footer-nav">
+            <a href="index.html">Return to Professional Portfolio</a>
+        </div>
+
+    </div> <!-- End of .main-container -->
+
+</body>
+</html>
